@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="420" viewBox="0 0 740 420">
+  <defs>
+    <style>
+      .window { fill: #0d1117; rx: 8; }
+      .titlebar { fill: #161b22; }
+      text { font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', Menlo, monospace; font-size: 13px; }
+      .prompt { fill: #3fb950; }
+      .cmd    { fill: #e6edf3; }
+      .gray   { fill: #8b949e; }
+      .red    { fill: #f85149; }
+      .yellow { fill: #d29922; }
+      .blue   { fill: #388bfd; }
+      .green  { fill: #3fb950; }
+      .white  { fill: #e6edf3; }
+      .bold   { font-weight: 700; }
+      .badge-error  { fill: #f85149; }
+      .badge-warn   { fill: #d29922; }
+      .badge-info   { fill: #388bfd; }
+      .badge-text   { fill: #0d1117; font-weight: 700; font-size: 12px; }
+    </style>
+  </defs>
+
+  <!-- Window background -->
+  <rect width="740" height="420" rx="10" ry="10" fill="#0d1117"/>
+
+  <!-- Title bar -->
+  <rect width="740" height="38" rx="10" ry="10" fill="#161b22"/>
+  <rect y="18" width="740" height="20" fill="#161b22"/>
+
+  <!-- Traffic lights -->
+  <circle cx="20" cy="19" r="6" fill="#ff5f57"/>
+  <circle cx="40" cy="19" r="6" fill="#febc2e"/>
+  <circle cx="60" cy="19" r="6" fill="#28c840"/>
+
+  <!-- Window title -->
+  <text x="370" y="24" text-anchor="middle" fill="#8b949e" font-size="12" font-family="SF Mono, monospace">env-doctor — zsh</text>
+
+  <!-- Prompt + command -->
+  <text x="20" y="68" class="prompt bold">~</text>
+  <text x="35" y="68" class="gray"> $ </text>
+  <text x="62" y="68" class="cmd bold">env-doctor</text>
+
+  <!-- Header line -->
+  <text x="20" y="98" class="gray">  Checking </text>
+  <text x="103" y="98" fill="#79c0ff">.env</text>
+  <text x="136" y="98" class="gray"> against </text>
+  <text x="200" y="98" fill="#79c0ff">.env.example</text>
+
+  <!-- Divider -->
+  <text x="20" y="116" class="gray">  ───────────────────────────────────────────────────────</text>
+
+  <!-- Issue: error — DATABASE_URL -->
+  <rect x="20" y="126" width="48" height="16" rx="3" fill="#f85149"/>
+  <text x="24" y="139" class="badge-text"> error </text>
+  <text x="74" y="139" fill="#f85149" font-weight="700">DATABASE_URL     </text>
+  <text x="262" y="139" fill="#f85149">Missing — required by .env.example</text>
+
+  <!-- Issue: error — STRIPE_SECRET_KEY -->
+  <rect x="20" y="148" width="48" height="16" rx="3" fill="#f85149"/>
+  <text x="24" y="161" class="badge-text"> error </text>
+  <text x="74" y="161" fill="#f85149" font-weight="700">STRIPE_SECRET_KEY</text>
+  <text x="262" y="161" fill="#f85149">Missing — required by .env.example</text>
+
+  <!-- Issue: warn — JWT_SECRET -->
+  <rect x="20" y="170" width="48" height="16" rx="3" fill="#d29922"/>
+  <text x="24" y="183" class="badge-text"> warn  </text>
+  <text x="74" y="183" fill="#d29922" font-weight="700">JWT_SECRET       </text>
+  <text x="262" y="183" fill="#d29922">Value too short (8 chars) — use 16+ for security</text>
+
+  <!-- Issue: warn — API_KEY -->
+  <rect x="20" y="192" width="48" height="16" rx="3" fill="#d29922"/>
+  <text x="24" y="205" class="badge-text"> warn  </text>
+  <text x="74" y="205" fill="#d29922" font-weight="700">API_KEY          </text>
+  <text x="262" y="205" fill="#d29922">Looks like a placeholder: "your_api_key_here"</text>
+
+  <!-- Issue: info — DEBUG -->
+  <rect x="20" y="214" width="48" height="16" rx="3" fill="#388bfd"/>
+  <text x="24" y="227" class="badge-text"> info  </text>
+  <text x="74" y="227" fill="#388bfd" font-weight="700">DEBUG            </text>
+  <text x="262" y="227" fill="#388bfd">Extra key — not in .env.example</text>
+
+  <!-- Divider -->
+  <text x="20" y="251" class="gray">  ───────────────────────────────────────────────────────</text>
+
+  <!-- Score line -->
+  <text x="20" y="272" fill="#d29922" font-weight="700">  Score: 62/100</text>
+  <text x="148" y="272" class="gray">   </text>
+  <text x="160" y="272" fill="#f85149">2 errors</text>
+  <text x="228" y="272" class="gray"> · </text>
+  <text x="244" y="272" fill="#d29922">2 warnings</text>
+  <text x="332" y="272" class="gray"> · </text>
+  <text x="348" y="272" fill="#388bfd">1 info</text>
+
+  <!-- Verdict -->
+  <text x="20" y="292" fill="#f85149">  Fix the errors above before deploying.</text>
+
+  <!-- Box border (error) -->
+  <rect x="18" y="302" width="348" height="28" rx="6" fill="none" stroke="#f85149" stroke-width="1.5"/>
+  <text x="38" y="321" fill="#f85149" font-weight="700">✗ Fix errors before deploying</text>
+
+  <!-- Bottom spacer / prompt -->
+  <text x="20" y="370" class="prompt bold">~</text>
+  <text x="35" y="370" class="gray"> $ </text>
+  <text x="62" y="370" class="white">▌</text>
+</svg>
